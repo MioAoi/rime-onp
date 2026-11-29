@@ -1,0 +1,186 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: &schema_id onp_exhypy
+  name: 老國音擴展拼音式
+  version: '0.1.0'
+  author:
+    - 澪碧衣 <mi0b1ue.126@gmail.com>
+    - 抱豹 <baopaau@gmail.com>（原始码表）
+  description: |
+    擴展拼音式輸入方案，使用注音碼表
+    即儘可能兼容現行拼音方案
+    以7, 8, 9, 0, q標示五聲（按陰、陽、上、去、入順序）。
+    不標示輕音。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 西文 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: simplification
+    states: [ 漢字, 汉字 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator@custom_phrase
+    - script_translator
+  filters:
+    - simplifier
+    - uniquifier
+
+speller:
+  alphabet: 'zyxwvutsrqponmlkjihgfedcbaZCSVAOEMN7890'
+  initials: 'zyxwvutsrqponmlkjihgfedcbaZCSVAOEMN'
+  finals: "7890"
+  delimiter: " '"
+  # use_space: true
+  algebra:
+    # 处理声调
+    - xform/^([^·]*[^ˊˇˋ˙])$/$1ˉ/
+    - xform/·//
+    - xlit/ˉˊˇˋ˙/7890q/
+
+    # 整体认读音节
+    - xform/^ㄧ([7890q]?)$/yi$1/
+    - xform/^ㄧㄡ([7890q]?)$/you$1/
+    - xform/^ㄧㄣ([7890q]?)$/yin$1/
+    - xform/^ㄧㄥ([7890q]?)$/ying$1/
+    - xform/^ㄨ([7890q]?)$/wu$1/
+    - xform/^ㄨㄟ([7890q]?)$/wei$1/
+    - xform/^ㄨㄣ([7890q]?)$/wen$1/
+    - xform/^ㄓ([7890q]?)$/zhi$1/
+    - xform/^ㄔ([7890q]?)$/chi$1/
+    - xform/^ㄕ([7890q]?)$/shi$1/
+    - xform/^ㄖ([7890q]?)$/ri$1/
+    - xform/^ㄓㄝ([7890q]?)$/zhie$1/
+    - xform/^ㄔㄝ([7890q]?)$/chie$1/
+    - xform/^ㄕㄝ([7890q]?)$/shie$1/
+    - xform/^ㄖㄝ([7890q]?)$/rie$1/
+    - xform/^ㄗ([7890q]?)$/zi$1/
+    - xform/^ㄘ([7890q]?)$/ci$1/
+    - xform/^ㄙ([7890q]?)$/si$1/
+    - xform/^ㄗㄧ([7890q]?)$/zy$1/
+    - xform/^ㄘㄧ([7890q]?)$/cy$1/
+    - xform/^ㄙㄧ([7890q]?)$/sy$1/
+    - xform/^ㄋㄧ([7890q]?)$/ny$1/
+    - xform/^ㄪㄟ([7890q]?)$/wi$1/
+
+    # 声母
+    - xlit/ㄅㄆㄇㄈ/bpmf/
+    - xlit/ㄉㄊㄋㄌ/dtnl/
+    - xlit/ㄍㄎㄫㄏ/gkvh/
+    - xlit/ㄐㄑㄬㄒ/jqnx/
+    - xform/ㄓ/zh/
+    - xform/ㄔ/ch/
+    - xform/ㄕ/sh/
+    - xform/ㄖ/r/
+    - xlit/ㄗㄘㄙ/zcs/
+
+    # 复韵母
+    - xform/ㄧㄝ/ie/
+    - xform/ㄩㄝ/Ue/
+    - xform/ㄨㄟ/ui/
+    - xform/ㄧㄡ/iu/
+    - xform/ㄧㄣ/in/
+    - xform/ㄩㄣ/Un/
+    - xform/ㄧㄥ/ing/
+    - xform/ㄨㄥ/ong/
+    - xform/ㄩㄥ/iong/
+
+    # 单韵母
+    - xform/ㄧ/i/
+    - xform/ㄨ/u/
+    - xform/ㄩ/U/
+    - xform/ㄚ/a/
+    - xform/ㄛ/o/
+    - xform/ㄜ/e/
+    - xform/ㄞ/ai/
+    - xform/ㄟ/ei/
+    - xform/ㄠ/ao/
+    - xform/ㄡ/ou/
+    - xform/ㄢ/an/
+    - xform/ㄣ/en/
+    - xform/ㄤ/ang/
+    - xform/ㄥ/eng/
+    - xform/ㄦ/er/
+
+    # 整体认读音节(后半)
+    - xform/^i/y/
+    - xform/^u/w/
+    - xform/^U/yu/
+    - xform/([jqx])U/$1u/
+    - xform/U/v/
+
+    - abbrev/^([zcs])[^h].*$/$1/
+    - abbrev/^zh.+$/Z/
+    - abbrev/^ch.+$/C/
+    - abbrev/^sh.+$/S/
+    - abbrev/^v.+$/V/
+    - abbrev/^a.+$/A/
+    - abbrev/^e.+$/E/
+    - abbrev/^o.+$/O/
+    - abbrev/^m.+$/M/
+    - abbrev/^n.+$/N/
+    - abbrev/^([bdfghijklpqrtuwxy]).+$/$1/
+    - derive/^([a-z]+)[7890q]$/$1/
+
+translator:
+  dictionary: onp
+  prism: *schema_id
+  spelling_hints: 5  # ～字以內候選標註完整帶調拼音
+  preedit_format:
+    - xform ([aeiouy])(ng?|r)([7890]) $1$3$2
+    - xform ([aeo])([iuo])([7890q]) $1$3$2
+    - xform v ɣ
+    - xform 7 ̄
+    - xform 8 ́
+    - xform 9 ̌
+    - xform 0 ̀
+    - xform q$ ̇
+
+custom_phrase:
+  dictionary: ""
+  user_dict: custom_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+  bindings:
+    - { when: has_menu, accept: minus, send: minus }  # tone 1
+    - { when: paging, accept: minus, send: Page_Up }
+
+recognizer:
+  import_preset: default
+  patterns:
+    reverse_lookup: "`[a-z]*'?$"
+
+__patch:
+  # 使用八股文語言模型
+  - grammar:/hant?
