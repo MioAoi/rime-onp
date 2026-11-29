@@ -150,14 +150,17 @@ translator:
   prism: *schema_id
   spelling_hints: 5  # ～字以內候選標註完整帶調拼音
   preedit_format:
-    - xform ([aeiouy])(ng?|r)([7890]) $1$3$2
-    - xform ([aeo])([iuo])([7890q]) $1$3$2
-    - xform v ɣ
-    - xform 7 ̄
-    - xform 8 ́
-    - xform 9 ̌
-    - xform 0 ̀
-    - xform q$ ̇
+    - xform/([aeiouy])(ng?|r)([7890])/$1$3$2/
+    - xform/([aeo])([iuo])([7890q])/$1$3$2/
+    - xform/([zcs])hie/$1hê/
+    - xform/v/ɣ/
+    - xform/i/ı/
+    - "xform/7/\u0304/"
+    - "xform/8/\u0301/"
+    - "xform/9/\u030C/"
+    - "xform/0/\u0300/"
+    - "xform/q([^iu])/\u0307$1/"
+    - "xform/q$/\u0307/"
 
 custom_phrase:
   dictionary: ""
