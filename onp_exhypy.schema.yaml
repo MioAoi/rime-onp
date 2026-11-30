@@ -103,6 +103,7 @@ speller:
     - xform/ㄨㄟ/ui/
     - xform/ㄧㄡ/iu/
     - xform/ㄧㄣ/in/
+    - xform/ㄨㄣ/un/
     - xform/ㄩㄣ/Un/
     - xform/ㄧㄥ/ing/
     - xform/ㄨㄥ/ong/
@@ -153,7 +154,9 @@ translator:
     - xform/([aeiouy])(ng?|r)([7890])/$1$3$2/
     - xform/([aeo])([iuo])([7890q])/$1$3$2/
     - xform/([zcs])hie/$1hê/
-    - xform/v/ɣ/
+    - xform/([lzcs])v/$1ü/
+    - xform/v([aoe])/ɣ$1/
+    - xform/v/ü/
     - xform/i/ı/
     - "xform/7/\u0304/"
     - "xform/8/\u0301/"
