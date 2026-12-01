@@ -51,7 +51,7 @@ engine:
 
 speller:
   alphabet: 'zyxwvutsrqponmlkjihgfedcbaZCSVAOEMN7890'
-  initials: 'zyxwvutsrqponmlkjihgfedcbaZCSVAOEMN'
+  initials: 'zyxwvtsrqponmlkjhgfedcbaZCSVAOEMN'
   finals: "7890"
   delimiter: " '"
   # use_space: true
@@ -156,14 +156,14 @@ translator:
     - xform/([zcs])hie/$1hê/
     - xform/([lzcs])v/$1ü/
     - xform/v([aoe])/ɣ$1/
-    - xform/v/ü/
+    - xform/(n)v/$1ü/
+    - xform/v/ɣ/
     - xform/i/ı/
     - "xform/7/\u0304/"
     - "xform/8/\u0301/"
     - "xform/9/\u030C/"
     - "xform/0/\u0300/"
-    - "xform/q([^iu])/\u0307$1/"
-    - "xform/q$/\u0307/"
+    - "xform/([aoeıyuü])q([^ıu]|$)/$1\u0307$2/"
 
 custom_phrase:
   dictionary: ""
