@@ -185,6 +185,7 @@ key_binder:
 recognizer:
   import_preset: default
   patterns:
+    uppercase: ""
     reverse_lookup: "`[a-z]*'?$"
 
 __patch:
